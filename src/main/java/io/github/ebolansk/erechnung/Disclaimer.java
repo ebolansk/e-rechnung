@@ -20,7 +20,7 @@ public final class Disclaimer {
     public static final int VERSION = 1;
 
     public static final String TEXT = """
-        Das E-Rechnung-Tool ist eine Machbarkeitsstudie (Proof of Concept, Version 0.x) und kein fertiges oder abgenommenes Produkt. Es unterstützt beim Erstellen von E-Rechnungen (XRechnung, ZUGFeRD). Setzen Sie es nur ein, wenn Sie jedes Ergebnis selbst prüfen; für den produktiven, steuerlich relevanten Einsatz ist es nicht freigegeben.
+        Das E-Rechnung-Tool (Version 0.x) ist kein fertiges oder abgenommenes Produkt. Es unterstützt beim Erstellen von E-Rechnungen (XRechnung, ZUGFeRD). Setzen Sie es nur ein, wenn Sie jedes Ergebnis selbst prüfen; für den produktiven, steuerlich relevanten Einsatz ist es nicht freigegeben.
 
         • Die Angaben werden aus Ihrer PDF-Rechnung nur vorgeschlagen. Für Richtigkeit und Vollständigkeit der Rechnungsangaben, die steuerliche Behandlung und die Einhaltung der Aufbewahrungspflichten sind Sie selbst verantwortlich.
         • Das Prüfprotokoll bestätigt nur, dass die erzeugte Datei formal dem Format entspricht. Es sagt nichts darüber aus, ob die Rechnung inhaltlich oder steuerlich richtig ist. Das Tool ersetzt keine Steuer- oder Rechtsberatung.

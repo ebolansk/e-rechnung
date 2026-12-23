@@ -16,7 +16,7 @@ Alle nennenswerten Änderungen am E-Rechnung-Tool. Format nach [Keep a Changelog
 
 ## [0.1.0] - 2026-10-10
 
-Erste Version, eine Machbarkeitsstudie (Proof of Concept).
+Erste Version.
 
 ### Hinzugefügt
 - PDF-Rechnungen per Drag & Drop einlesen, auch mehrere auf einmal; die Felder werden regelbasiert aus Text und Seitenpositionen **vorgeschlagen** (Spalten, mehrere Steuerzeilen, Rabattzeilen, Währungspräfix, Zahlungsziel in Tagen). Beträge werden strikt gelesen.

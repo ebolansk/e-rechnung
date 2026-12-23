@@ -4,7 +4,7 @@
 
 Sie schreiben Ihre Rechnungen wie gewohnt und speichern sie als PDF. Das Tool macht daraus eine **E-Rechnung** (XRechnung oder ZUGFeRD), prüft deren Format und legt alles geordnet im Archiv ab.
 
-> **Bitte beachten:** Das Tool ist eine Machbarkeitsstudie, also eine frühe Version und kein fertiges Produkt. Nutzen Sie es nur, wenn Sie jedes Ergebnis selbst kontrollieren; für den steuerlich relevanten Echtbetrieb ist es nicht freigegeben.
+> **Bitte beachten:** Das Tool ist eine frühe Version und kein fertiges Produkt. Nutzen Sie es nur, wenn Sie jedes Ergebnis selbst kontrollieren; für den steuerlich relevanten Echtbetrieb ist es nicht freigegeben.
 >
 > Das Tool **schlägt** die Angaben aus Ihrem PDF nur vor, Sie bestätigen sie. Die Prüfung sagt, ob das Format stimmt, nicht ob der Inhalt richtig ist. Dafür ist verantwortlich, wer die Rechnung ausstellt. Fragen zu Fristen und Aufbewahrung klären Sie mit Ihrer Steuerberatung.
 

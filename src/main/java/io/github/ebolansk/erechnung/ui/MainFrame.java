@@ -143,7 +143,7 @@ public final class MainFrame extends JFrame {
         JMenuItem about = new JMenuItem("Info");
         about.addActionListener(e -> JOptionPane.showMessageDialog(this,
             "E-Rechnung-Tool " + Version.TOOL + "\nRegelbasis: " + Version.RULES
-                + "\n\nMachbarkeitsstudie (Proof of Concept), kein fertiges Produkt.\nDas Tool unterstützt beim Erstellen von E-Rechnungen. Die inhaltliche Verantwortung für die\n"
+                + "\n\nKein fertiges Produkt.\nDas Tool unterstützt beim Erstellen von E-Rechnungen. Die inhaltliche Verantwortung für die\n"
                 + "Rechnungsangaben liegt beim Rechnungsaussteller. Das Prüf-Protokoll bestätigt nur das Format."
                 + "\n\nCopyright 2026 E-Rechnung-Tool contributors. Open Source unter der Apache License 2.0 (siehe LICENSE und NOTICE).\n"
                 + "Die Software wird ohne Gewährleistung und ohne Haftung bereitgestellt, soweit gesetzlich zulässig.",

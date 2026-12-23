@@ -52,7 +52,7 @@ echo "Veröffentlicht wird Release v${VERSION} auf Commit ${HEAD_COMMIT:0:12} mi
 echo "---- Release-Notizen ----"; echo "$NOTES"; echo "-------------------------"
 read -r -p "Wirklich veröffentlichen? (ja/nein) " answer
 [ "$answer" = "ja" ] || { echo "Abgebrochen."; exit 1; }
-gh release create "v${VERSION}" "${ASSETS[@]}" --target "$HEAD_COMMIT" --title "E-Rechnung-Tool ${VERSION} (Machbarkeitsstudie)" --notes "${NOTES}
+gh release create "v${VERSION}" "${ASSETS[@]}" --target "$HEAD_COMMIT" --title "E-Rechnung-Tool ${VERSION}" --notes "${NOTES}
 
 ${SHA_LINE}
 
