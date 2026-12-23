@@ -6,7 +6,7 @@ import io.github.ebolansk.erechnung.model.InvoiceData;
 import java.math.BigDecimal;
 import java.util.List;
 
-public record ExtractionResult(InvoiceData draft, PrintedTotals printed, List<String> notes) {
+public record ExtractionResult(InvoiceData draft, PrintedTotals printed, List<String> notes, String customerNumber) {
     public record PrintedTotals(BigDecimal net, BigDecimal tax, BigDecimal gross) {
     }
 }

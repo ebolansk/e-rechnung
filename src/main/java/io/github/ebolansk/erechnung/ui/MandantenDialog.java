@@ -2,6 +2,7 @@
 // Copyright 2026 E-Rechnung-Tool contributors
 package io.github.ebolansk.erechnung.ui;
 
+import io.github.ebolansk.erechnung.kunde.KundenStore;
 import io.github.ebolansk.erechnung.mandant.MandantStore;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -19,9 +20,14 @@ public final class MandantenDialog extends JDialog {
     }
 
     public MandantenDialog(Window owner, MandantStore mandanten, io.github.ebolansk.erechnung.service.AiAssistService ai) {
+        this(owner, mandanten, ai, null);
+    }
+
+    public MandantenDialog(Window owner, MandantStore mandanten, io.github.ebolansk.erechnung.service.AiAssistService ai,
+                           KundenStore kunden) {
         super(owner, "Mandanten", ModalityType.APPLICATION_MODAL);
         setLayout(new BorderLayout());
-        MandantListPanel panel = new MandantListPanel(mandanten, this, ai);
+        MandantListPanel panel = new MandantListPanel(mandanten, this, ai, kunden);
         panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 8));
         add(panel, BorderLayout.CENTER);
         JButton close = new JButton("Schließen");

@@ -5,6 +5,7 @@ package io.github.ebolansk.erechnung.ui;
 import io.github.ebolansk.erechnung.ai.AiSuggestion;
 import io.github.ebolansk.erechnung.archive.Confirmation;
 import io.github.ebolansk.erechnung.extract.ExtractionResult;
+import io.github.ebolansk.erechnung.kunde.Kunde;
 import io.github.ebolansk.erechnung.mandant.Mandant;
 import io.github.ebolansk.erechnung.model.DocumentType;
 import io.github.ebolansk.erechnung.model.InvoiceCalculator;
@@ -80,6 +81,7 @@ public final class ReviewPanel extends JPanel {
     private final JTextField bCountry = new JTextField("DE");
     private final JTextField bVat = new JTextField();
     private final JTextField bEmail = new JTextField();
+    private final KundenSection kunde = new KundenSection(bName, bStreet, bZip, bCity, bCountry, bVat, bEmail, buyerRef);
     private final ItemTableModel items = new ItemTableModel();
     private final JLabel computedLabel = new JLabel(" ");
     private final JLabel printedLabel = new JLabel(" ");
@@ -91,6 +93,7 @@ public final class ReviewPanel extends JPanel {
     private JTable table;
     private final JTabbedPane tabs = new JTabbedPane();
     private final JLabel statusLine = new JLabel(" ");
+    private static final int BUYER_TAB = 2;
     private static final int CHECK_TAB = 4;
     private boolean hasMismatch;
     private String mismatchKey = "";
@@ -157,8 +160,10 @@ public final class ReviewPanel extends JPanel {
             .build();
         JPanel buyerTab = new Ui.Form()
             .section("Käufer")
+            .row("Kunde aus Stamm", kunde.choice).row("Kundennummer", kunde.number)
             .row("Name *", bName).row("Straße *", bStreet).row("PLZ *", bZip).row("Ort *", bCity)
             .row("Land (ISO) *", bCountry).row("USt-IdNr.", bVat).row("E-Mail * (BT-49)", bEmail)
+            .wide(kunde.hints)
             .build();
         JPanel itemsTab = new JPanel(new BorderLayout(0, 6));
         itemsTab.setBorder(new javax.swing.border.EmptyBorder(8, 8, 8, 8));
@@ -214,6 +219,7 @@ public final class ReviewPanel extends JPanel {
             Ui.onChange(f, this::refresh);
         }
         sellerPanel.onChange(this::refresh);
+        kunde.onChange(this::refresh);
         typeBox.addActionListener(e -> refresh());
         confirmMismatch.setVisible(false);
         confirmMismatch.addActionListener(e -> refresh());
@@ -301,6 +307,7 @@ public final class ReviewPanel extends JPanel {
         for (JTextField f : List.of(number, issue, delivery, deliveryEnd, due, bName)) {
             Ui.mark(f, false);
         }
+        kunde.update();
         aiFilled.forEach(f -> f.setBackground(AI_COLOR));
         List<String> parseErrors = new ArrayList<>();
         InvoiceData d = build(parseErrors);
@@ -308,6 +315,7 @@ public final class ReviewPanel extends JPanel {
         if (d != null) {
             all.addAll(InvoiceChecks.missingFields(d, format));
         }
+        all.addAll(kunde.problems());
         problems = all;
         current = Optional.ofNullable(d);
         problemsArea.setText(String.join("\n", problems));
@@ -345,6 +353,7 @@ public final class ReviewPanel extends JPanel {
             confirmMismatch.setSelected(false);
         }
         confirmMismatch.setVisible(hasMismatch);
+        tabs.setTitleAt(BUYER_TAB, kunde.needsAttention() ? "Käufer (!)" : "Käufer");
         okButton.setEnabled(d != null && problems.isEmpty() && (!hasMismatch || confirmMismatch.isSelected()));
         updateStatusLine();
 
@@ -378,7 +387,8 @@ public final class ReviewPanel extends JPanel {
             bCountry.getText().trim().toUpperCase(), bVat.getText().replaceAll("\\s+", ""), "", bEmail.getText().trim(), "", "");
         return new InvoiceData(type, number.getText().trim(), issueDate, deliveryDate, endDate, dueDate,
             currency.getText().trim().toUpperCase(), buyerRef.getText().trim(), terms.getText().trim(),
-            seller.toParty(), buyer, GermanFormats.normalizeIban(seller.iban()), nz(seller.bic()), lines);
+            seller.toParty(), buyer, GermanFormats.normalizeIban(seller.iban()), nz(seller.bic()), lines,
+            kunde.number.getText().trim());
     }
 
     private static LocalDate date(JTextField f, String label, List<String> errors) {
@@ -546,6 +556,7 @@ public final class ReviewPanel extends JPanel {
             }
             keys.add(r.key());
         }
+        kunde.rematch();
         refresh();
         try {
             ai.service().recordApplied(ai.fileName(), keys);
@@ -559,6 +570,20 @@ public final class ReviewPanel extends JPanel {
         if (preview != null) {
             preview.close();
         }
+    }
+
+    void setKunden(String mandantId, List<Kunde> kunden) {
+        kunde.load(mandantId, kunden, extraction.customerNumber());
+        refresh();
+    }
+
+    /** Der Kunde, den der Nutzer anlegen oder aktualisieren will (Häkchen im Tab „Käufer“). */
+    Optional<Kunde> kundeToSave() {
+        return kunde.toSave();
+    }
+
+    KundenSection kundenSection() {
+        return kunde;
     }
 
     public Optional<InvoiceData> result() {

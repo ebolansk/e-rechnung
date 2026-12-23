@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen am E-Rechnung-Tool. Format nach [Keep a Changelog
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+- Kundenstamm je Mandant: Kunden beim Prüfen speichern, per Kundennummer, USt-IdNr. oder Name und PLZ wiedererkennen, leere Käuferfelder füllen und Abweichungen anzeigen. Pflege unter „Mandanten → Kunden…“, Speicherung lokal in `daten/kunden.json`.
+- Eine eingetragene Kundennummer steht als Käuferkennung (BT-46) in der E-Rechnung.
+
 ## [0.1.0] - 2026-10-10
 
 Erste Version, eine Machbarkeitsstudie (Proof of Concept).

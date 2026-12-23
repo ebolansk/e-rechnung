@@ -28,12 +28,16 @@ public final class MustangMapper {
         if (notBlank(d.seller().contactName()) || notBlank(d.seller().contactPhone()) || notBlank(d.seller().email())) {
             seller.setContact(new Contact(blankToNull(d.seller().contactName()), blankToNull(d.seller().contactPhone()), blankToNull(d.seller().email())));
         }
+        TradeParty buyer = party(d.buyer());
+        if (notBlank(d.customerNumber())) {
+            buyer.setID(d.customerNumber()); // BT-46 Käuferkennung
+        }
         Invoice inv = new Invoice()
             .setDocumentCode(d.type().code())
             .setNumber(d.number())
             .setIssueDate(date(d.issueDate()))
             .setSender(seller)
-            .setRecipient(party(d.buyer()))
+            .setRecipient(buyer)
             .setCurrency(d.currency());
         if (d.dueDate() != null) {
             inv.setDueDate(date(d.dueDate()));

@@ -18,6 +18,7 @@ import io.github.ebolansk.erechnung.config.ConfigStore;
 import io.github.ebolansk.erechnung.extract.ExtractionResult;
 import io.github.ebolansk.erechnung.extract.RuleBasedExtractor;
 import io.github.ebolansk.erechnung.mandant.Mandant;
+import io.github.ebolansk.erechnung.kunde.KundenStore;
 import io.github.ebolansk.erechnung.mandant.MandantStore;
 import io.github.ebolansk.erechnung.model.InvoiceData;
 import io.github.ebolansk.erechnung.model.OutputFormat;
@@ -60,6 +61,7 @@ public final class MainFrame extends JFrame {
     private final ProcessingService service;
     private final ConfigStore config;
     private final MandantStore mandanten;
+    private final KundenStore kunden;
     private final AuditLog audit;
     private final ArchiveService archive;
     private final AiSettingsStore aiStore;
@@ -113,6 +115,7 @@ public final class MainFrame extends JFrame {
         this.service = service;
         this.config = config;
         this.mandanten = mandanten;
+        this.kunden = new KundenStore(home.resolve("daten").resolve("kunden.json"), audit);
         this.audit = audit;
         this.archive = new ArchiveService(home, config, audit, Clock.systemDefaultZone());
         this.aiStore = new AiSettingsStore(home.resolve("daten").resolve("ki.json"));
@@ -131,7 +134,7 @@ public final class MainFrame extends JFrame {
             updateStatusBar();
         });
         JMenu mandantenMenu = DirectMenu.of("Mandanten", MenuIcons.of(MenuIcons.Kind.PEOPLE),
-            () -> new MandantenDialog(this, mandanten, aiAssist).setVisible(true));
+            () -> new MandantenDialog(this, mandanten, aiAssist, kunden).setVisible(true));
         JMenu exitMenu = DirectMenu.of("Beenden", MenuIcons.of(MenuIcons.Kind.EXIT), this::requestExit);
         JMenu archiveMenu = DirectMenu.of("Archiv", MenuIcons.of(MenuIcons.Kind.ARCHIVE),
             () -> new ArchiveDialog(this, archive, home.resolve("daten").resolve("ansicht-archiv.json")).setVisible(true));
@@ -494,6 +497,11 @@ public final class MainFrame extends JFrame {
         setCell(row, 4, OverviewRules.REVIEW);
         ReviewDialog review = new ReviewDialog(this, prep.pdf(), extraction, m, cfg.outputFormat(),
             new AiHelp(aiAssist, prep.text(), prep.fileName()));
+        try {
+            review.setKunden(m.id(), kunden.ofMandant(m.id()));
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Kundenstamm nicht lesbar: " + e.getMessage(), "Kundenstamm", JOptionPane.WARNING_MESSAGE);
+        }
         Optional<InvoiceData> data = review.showAndGet();
         final Confirmation confirmation = review.confirmation();
         if (data.isEmpty()) {
@@ -510,6 +518,15 @@ public final class MainFrame extends JFrame {
                 return;
             }
         }
+        review.kundeToSave().ifPresent(k -> {
+            try {
+                kunden.save(k);
+            } catch (IOException | IllegalArgumentException e) {
+                // Die Rechnung wird trotzdem erzeugt; nur der Kundenstamm bleibt unverändert.
+                JOptionPane.showMessageDialog(this, "Kunde nicht gespeichert: " + e.getMessage(), "Kundenstamm",
+                    JOptionPane.WARNING_MESSAGE);
+            }
+        });
         setCell(row, 2, data.get().number());
         setCell(row, 4, OverviewRules.GENERATING);
         final Mandant mandant = m;

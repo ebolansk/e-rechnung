@@ -4,6 +4,7 @@ package io.github.ebolansk.erechnung.ui;
 
 import io.github.ebolansk.erechnung.archive.Confirmation;
 import io.github.ebolansk.erechnung.extract.ExtractionResult;
+import io.github.ebolansk.erechnung.kunde.Kunde;
 import io.github.ebolansk.erechnung.mandant.Mandant;
 import io.github.ebolansk.erechnung.model.OutputFormat;
 import io.github.ebolansk.erechnung.model.InvoiceData;
@@ -12,6 +13,7 @@ import java.awt.Dimension;
 import java.awt.Window;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.List;
 import java.util.Optional;
 import javax.swing.JDialog;
 
@@ -40,6 +42,15 @@ public final class ReviewDialog extends JDialog {
                 panel.close();
             }
         });
+    }
+
+    /** Kundenstamm des Mandanten anbinden (vor {@link #showAndGet}). */
+    public void setKunden(String mandantId, List<Kunde> kunden) {
+        panel.setKunden(mandantId, kunden);
+    }
+
+    public Optional<Kunde> kundeToSave() {
+        return panel.kundeToSave();
     }
 
     public Confirmation confirmation() {

@@ -65,6 +65,16 @@ class XRechnungGeneratorTest {
     }
 
     @Test
+    void customerNumberBecomesBuyerIdentifier() {
+        var d = TestData.invoice();
+        var numbered = new InvoiceData(d.type(), d.number(), d.issueDate(), d.deliveryDate(), d.deliveryPeriodEnd(), d.dueDate(),
+            d.currency(), d.buyerReference(), d.paymentTerms(), d.seller(), d.buyer(), d.iban(), d.bic(), d.items(), "K-4711");
+        assertThat(new String(generator.generate(numbered), StandardCharsets.UTF_8))
+            .containsPattern("BuyerTradeParty>\\s*<ram:ID>K-4711</ram:ID>");
+        assertValid(numbered);
+    }
+
+    @Test
     void standardInvoiceIsValid() {
         assertValid(TestData.invoice());
     }

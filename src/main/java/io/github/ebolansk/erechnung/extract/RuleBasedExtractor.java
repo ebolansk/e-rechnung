@@ -34,6 +34,9 @@ public final class RuleBasedExtractor {
     private static final Pattern TERMS = Pattern.compile("(?im)^\\s*(?:Zahlungsbedingungen?\\s*[:.]?\\s*)?(Zahlbar[^\\n]+|Zahlungsziel[^\\n]*Tage[^\\n]*)$");
     private static final Pattern BUYER_REF = Pattern.compile(
         "(?i)(?:Leitweg-?\\s?ID|Käuferreferenz|Kundenreferenz|Ihre Referenz|Bestellnummer)\\s*[:.]?\\s*([A-Za-z0-9\\-/]+)");
+    /** Der Wert braucht eine Ziffer, damit kein folgendes Wort als Nummer gilt. */
+    private static final Pattern CUSTOMER_NO = Pattern.compile("(?i)(?:Kunden-?\\s?(?:nummer|nr\\.?)|Kd\\.?-?\\s?Nr\\.?|"
+        + "Debitor(?:en)?(?:-?\\s?(?:nummer|nr\\.?))?)\\s*[:.]?[ \\t]*([A-Za-z\\-/._]*\\d[A-Za-z0-9\\-/._]*)");
     private static final Pattern VAT_ID = Pattern.compile("\\b(DE)\\s?(\\d{3})\\s?(\\d{3})\\s?(\\d{3})\\b");
     private static final Pattern TAX_NO = Pattern.compile("(?i)(?:Steuernummer|St\\.?-?\\s?Nr\\.?)\\s*[:.]?\\s*(\\d{2,3}/\\d{3,5}/\\d{3,5}|\\d{2,3}/\\d{3,}/?\\d*)");
     private static final Pattern IBAN = Pattern.compile("\\b([A-Z]{2}\\d{2}(?:\\s?[A-Z0-9]{4}){3,7}(?:\\s?[A-Z0-9]{1,4})?)\\b");
@@ -104,7 +107,7 @@ public final class RuleBasedExtractor {
         InvoiceData draft = new InvoiceData(type, number == null ? "" : number, issue, delivery, deliveryEnd, due,
             "EUR", ref == null ? "" : ref, terms == null ? "" : terms.trim(), seller, buyer,
             mandant != null ? GermanFormats.normalizeIban(mandant.iban()) : "", mandant != null ? nz(mandant.bic()) : "", items);
-        return new ExtractionResult(draft, printedTotals(text), notes);
+        return new ExtractionResult(draft, printedTotals(text), notes, nz(first(CUSTOMER_NO, text)));
     }
 
     public static MandantDraft draftMandant(String text) {
@@ -261,7 +264,7 @@ public final class RuleBasedExtractor {
 
     private static final Pattern LABEL = Pattern.compile("(?i)(Rechnungs-?\\s?(?:nummer|nr\\.?)|Rechnungsdatum|Datum|Leistungsdatum|"
         + "Lieferdatum|Leistungszeitraum|Fälligkeit(?:sdatum)?|Zahlungsziel|Leitweg-?\\s?ID|Ihre Referenz|Käuferreferenz|"
-        + "Kundenreferenz|Bestellnummer)\\s*:?");
+        + "Kundenreferenz|Bestellnummer|Kunden-?\\s?(?:nummer|nr\\.?)|Debitor(?:ennummer)?)\\s*:?");
 
     /**
      * Rechnungsdaten, die als Beschriftungszeile über einer Wertezeile stehen, werden als „Beschriftung: Wert“ vor den Text

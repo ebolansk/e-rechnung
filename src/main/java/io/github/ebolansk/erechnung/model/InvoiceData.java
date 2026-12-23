@@ -10,5 +10,12 @@ public record InvoiceData(DocumentType type, String number, LocalDate issueDate,
                           LocalDate deliveryDate, LocalDate deliveryPeriodEnd, LocalDate dueDate,
                           String currency, String buyerReference, String paymentTerms,
                           Party seller, Party buyer, String iban, String bic,
-                          List<LineItem> items) {
+                          List<LineItem> items, String customerNumber) {
+    /** Ohne Kundennummer (BT-46). */
+    public InvoiceData(DocumentType type, String number, LocalDate issueDate, LocalDate deliveryDate, LocalDate deliveryPeriodEnd,
+                       LocalDate dueDate, String currency, String buyerReference, String paymentTerms, Party seller, Party buyer,
+                       String iban, String bic, List<LineItem> items) {
+        this(type, number, issueDate, deliveryDate, deliveryPeriodEnd, dueDate, currency, buyerReference, paymentTerms, seller, buyer,
+            iban, bic, items, "");
+    }
 }
