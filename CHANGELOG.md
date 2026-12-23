@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen am E-Rechnung-Tool. Format nach [Keep a Changelog
 
 ## [Unveröffentlicht]
 
+## [0.1.2] - 2026-12-23
+
+### Geändert
+- Die Bezeichnung „Machbarkeitsstudie“ ist aus Programm und Dokumentation entfernt. Der Nutzungs- und Haftungshinweis gilt inhaltlich unverändert.
+
 ## [0.1.1] - 2026-12-23
 
 ### Geändert
@@ -31,6 +36,7 @@ Erste Version.
 - Freiwillige Unterstützung: Menüpunkt „Hilfe → Projekt unterstützen (Buy me a coffee)“, ohne Anspruch auf Leistung.
 - Open Source unter der Apache License 2.0 (`LICENSE`, `NOTICE`), `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, Issue-Vorlagen, CI und Dependabot.
 
-[Unveröffentlicht]: https://github.com/ebolansk/e-rechnung/compare/v0.1.1...HEAD
+[Unveröffentlicht]: https://github.com/ebolansk/e-rechnung/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/ebolansk/e-rechnung/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/ebolansk/e-rechnung/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ebolansk/e-rechnung/releases/tag/v0.1.0
