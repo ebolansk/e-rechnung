@@ -18,6 +18,6 @@ class VersionTest {
     @Test
     void toolAndRulesAreSet() throws Exception {
         assertThat(Version.TOOL).as("Version.TOOL und <version> in pom.xml").isEqualTo(pomVersion());
-        assertThat(Version.RULES).contains("Mustang-Validator 2.26.0").contains("XRechnung 3.0");
+        assertThat(Version.RULES).contains("Mustang-Validator 2.27.0").contains("XRechnung 3.0");
     }
 }

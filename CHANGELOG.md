@@ -4,12 +4,15 @@ Alle nennenswerten Änderungen am E-Rechnung-Tool. Format nach [Keep a Changelog
 
 ## [Unveröffentlicht]
 
+## [0.1.1] - 2026-12-23
+
 ### Geändert
 - Im Archiv behält die Originalrechnung ihren Dateinamen; die E-Rechnung liegt mit demselben Namen und dem Suffix `_xrechnung.xml` bzw. `_zugferd.pdf` daneben. Vorhandene Einträge bleiben unverändert.
 
 ### Hinzugefügt
 - Kundenstamm je Mandant: Kunden beim Prüfen speichern, per Kundennummer, USt-IdNr. oder Name und PLZ wiedererkennen, leere Käuferfelder füllen und Abweichungen anzeigen. Pflege unter „Mandanten → Kunden…“, Speicherung lokal in `daten/kunden.json`.
 - Eine eingetragene Kundennummer steht als Käuferkennung (BT-46) in der E-Rechnung.
+- Bibliotheken aktualisiert, unter anderem der Validator (Mustang 2.27.0) und Jackson 2.23.1.
 
 ## [0.1.0] - 2026-10-10
 
@@ -28,5 +31,6 @@ Erste Version, eine Machbarkeitsstudie (Proof of Concept).
 - Freiwillige Unterstützung: Menüpunkt „Hilfe → Projekt unterstützen (Buy me a coffee)“, ohne Anspruch auf Leistung.
 - Open Source unter der Apache License 2.0 (`LICENSE`, `NOTICE`), `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, Issue-Vorlagen, CI und Dependabot.
 
-[Unveröffentlicht]: https://github.com/ebolansk/e-rechnung/compare/v0.1.0...HEAD
+[Unveröffentlicht]: https://github.com/ebolansk/e-rechnung/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/ebolansk/e-rechnung/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ebolansk/e-rechnung/releases/tag/v0.1.0

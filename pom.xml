@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.ebolansk</groupId>
   <artifactId>e-rechnung</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <name>E-Rechnung-Tool</name>
   <url>https://github.com/ebolansk/e-rechnung</url>
   <licenses>
