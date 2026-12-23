@@ -5,6 +5,7 @@ package io.github.ebolansk.erechnung.archive;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.github.ebolansk.erechnung.Version;
 import io.github.ebolansk.erechnung.model.InvoiceCalculator;
+import io.github.ebolansk.erechnung.util.FileNames;
 import io.github.ebolansk.erechnung.util.Hashes;
 import io.github.ebolansk.erechnung.util.Json;
 import java.io.IOException;
@@ -37,7 +38,7 @@ public final class ArchiveWriter {
         try {
             Files.createDirectory(tmp);
             Map<String, String> hashes = new LinkedHashMap<>();
-            put(tmp, "vorlage-original.pdf", in.originalPdf(), hashes);
+            put(tmp, FileNames.original(in.originalFileName()), in.originalPdf(), hashes);
             put(tmp, in.outputFileName(), in.output(), hashes);
             put(tmp, "pruefprotokoll.html", in.protocolHtml().getBytes(StandardCharsets.UTF_8), hashes);
             Files.write(tmp.resolve("daten.json"), Json.mapper().writeValueAsBytes(dataJson(in, hashes)));

@@ -288,8 +288,8 @@ class MainFrameSmokeTest {
             assertThat(List.of(original.isEnabled(), output.isEnabled(), protocol.isEnabled(), folder.isEnabled())).containsOnly(true);
             var docs = frame[0].docs(0);
             assertThat(docs.folder()).isDirectory();
-            assertThat(docs.original()).exists().hasFileName("vorlage-original.pdf");
-            assertThat(docs.output()).exists().hasFileName("ausgabe-xrechnung.xml");
+            assertThat(docs.original()).exists().hasFileName("rechnung.pdf");
+            assertThat(docs.output()).exists().hasFileName("rechnung_xrechnung.xml");
             assertThat(docs.protocol()).exists().hasFileName("pruefprotokoll.html");
             assertThat(docs.output().getParent()).isEqualTo(docs.folder());
             snapshotFrame(frame[0], "hauptfenster-archiviert.png");

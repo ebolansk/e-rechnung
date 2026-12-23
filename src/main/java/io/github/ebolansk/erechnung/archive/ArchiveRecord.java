@@ -35,21 +35,44 @@ public record ArchiveRecord(Path dir, String mandantId, String mandantName, Stri
             n.at("/validation/passed").asBoolean(false), n.path("confirmedBy").asText(""), n.path("confirmedAt").asText(""), hashes);
     }
 
-    /** Nur diese beiden Namen schreibt der Archivierungsablauf; alles andere in daten.json wird nie als Ausgabe geöffnet. */
-    private static final java.util.Set<String> OUTPUT_FILES = java.util.Set.of("ausgabe-xrechnung.xml", "ausgabe-zugferd.pdf");
+    /** Feste Namen aus Archiven vor den Originalnamen. */
+    private static final String OLD_ORIGINAL = "vorlage-original.pdf";
+    private static final java.util.Set<String> OLD_OUTPUTS = java.util.Set.of("ausgabe-xrechnung.xml", "ausgabe-zugferd.pdf");
+    private static final java.util.List<String> SUFFIXES = java.util.List.of("_xrechnung.xml", "_zugferd.pdf");
 
-    /** Name der erzeugten Datei (ausgabe-xrechnung.xml oder ausgabe-zugferd.pdf), sonst leer. */
+    /**
+     * Name der erzeugten Datei, sonst leer. Alles andere in daten.json wird nie als Ausgabe geöffnet: entweder ein alter fester
+     * Name oder „Name des Originals plus Suffix“.
+     */
     public String outputFile() {
-        return sha256ByFile.keySet().stream().filter(OUTPUT_FILES::contains).findFirst().orElse("");
+        return sha256ByFile.keySet().stream().filter(n -> OLD_OUTPUTS.contains(n) || !originalOf(n).isEmpty()).findFirst().orElse("");
+    }
+
+    /** Name des abgelegten Originals. */
+    public String originalFile() {
+        String output = outputFile();
+        return output.isEmpty() || OLD_OUTPUTS.contains(output) ? OLD_ORIGINAL : originalOf(output);
+    }
+
+    private String originalOf(String output) {
+        for (String suffix : SUFFIXES) {
+            if (plainFileName(output) && output.endsWith(suffix)) {
+                String stem = output.substring(0, output.length() - suffix.length());
+                return sha256ByFile.keySet().stream()
+                    .filter(o -> o.length() == stem.length() + 4 && o.startsWith(stem) && o.toLowerCase(java.util.Locale.ROOT).endsWith(".pdf"))
+                    .findFirst().orElse("");
+            }
+        }
+        return "";
     }
 
     /** Ein einfacher Dateiname ohne Pfadanteile: Einträge aus daten.json werden nur dann gegen den Archivordner aufgelöst. */
     public static boolean plainFileName(String name) {
-        return name != null && name.matches("[A-Za-z0-9][A-Za-z0-9._-]*");
+        return name != null && !name.isBlank() && !name.startsWith(".") && !name.matches(".*[<>:\"/\\\\|?*\\p{Cntrl}].*");
     }
 
     public Path originalPdf() {
-        return dir.resolve("vorlage-original.pdf");
+        return dir.resolve(originalFile());
     }
 
     public Path output() {
@@ -61,7 +84,7 @@ public record ArchiveRecord(Path dir, String mandantId, String mandantName, Stri
     }
 
     public ArchiveIndex.Entry toEntry() {
-        return new ArchiveIndex.Entry(dir, mandantId, number, sha256ByFile.getOrDefault("vorlage-original.pdf", ""));
+        return new ArchiveIndex.Entry(dir, mandantId, number, sha256ByFile.getOrDefault(originalFile(), ""));
     }
 
     private static LocalDate date(String s) {

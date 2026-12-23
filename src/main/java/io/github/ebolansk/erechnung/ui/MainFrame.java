@@ -5,6 +5,7 @@ package io.github.ebolansk.erechnung.ui;
 import io.github.ebolansk.erechnung.Version;
 import io.github.ebolansk.erechnung.archive.IntegrityCheck;
 import io.github.ebolansk.erechnung.service.ArchiveService;
+import io.github.ebolansk.erechnung.util.FileNames;
 import java.time.Clock;
 import io.github.ebolansk.erechnung.archive.Confirmation;
 import io.github.ebolansk.erechnung.ai.AiSettingsStore;
@@ -758,7 +759,7 @@ public final class MainFrame extends JFrame {
                     String number = rowDrafts.get(row).data().number();
                     if (outcome != null && outcome.archived()) {
                         Path folder = outcome.directory();
-                        rowDocs.set(row, new RowDocs(folder.resolve("vorlage-original.pdf"), folder.resolve(rowDrafts.get(row).outputName()),
+                        rowDocs.set(row, new RowDocs(folder.resolve(FileNames.original(rowDrafts.get(row).prepared().fileName())), folder.resolve(rowDrafts.get(row).outputName()),
                             folder.resolve("pruefprotokoll.html"), folder));
                         setCell(row, 4, OverviewRules.ARCHIVED);
                         setCell(row, 5, folder.toString());

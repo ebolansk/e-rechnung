@@ -55,7 +55,7 @@ class DraftWorkflowTest {
         assertThat(g.problems()).isEmpty();
         var draft = g.draft();
         assertThat(draft).isNotNull();
-        assertThat(draft.outputFile()).exists().hasFileName("ausgabe-xrechnung.xml");
+        assertThat(draft.outputFile()).exists().hasFileName("rechnung_xrechnung.xml");
         assertThat(draft.protocolFile()).exists();
         assertThat(draft.report().passed()).isTrue();
         assertThat(archiveCount()).as("noch nichts im Archiv").isZero();
@@ -67,11 +67,11 @@ class DraftWorkflowTest {
         setUp(dir, OutputFormat.ZUGFERD);
         var draft = service.generate(prepared, mandant, prepared.extraction().draft(), "test",
             new io.github.ebolansk.erechnung.archive.Confirmation(null, null, null, false, null)).draft();
-        assertThat(draft.outputFile()).hasFileName("ausgabe-zugferd.pdf");
+        assertThat(draft.outputFile()).hasFileName("rechnung_zugferd.pdf");
         var out = service.archive(draft);
         assertThat(out.archived()).isTrue();
         assertThat(archiveCount()).isEqualTo(1);
-        assertThat(out.directory().resolve("ausgabe-zugferd.pdf")).exists();
+        assertThat(out.directory().resolve("rechnung_zugferd.pdf")).exists();
         assertThat(draft.stagingDir()).doesNotExist();
         assertThat(audit.entries()).extracting(e -> e.action()).contains("validiert", "archiviert");
         assertThat(audit.verify().valid()).isTrue();

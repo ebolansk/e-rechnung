@@ -25,6 +25,7 @@ import io.github.ebolansk.erechnung.mandant.MandantMatcher;
 import io.github.ebolansk.erechnung.mandant.MandantStore;
 import io.github.ebolansk.erechnung.model.InvoiceData;
 import io.github.ebolansk.erechnung.model.OutputFormat;
+import io.github.ebolansk.erechnung.util.FileNames;
 import io.github.ebolansk.erechnung.util.Hashes;
 import io.github.ebolansk.erechnung.validate.ProtocolHtml;
 import io.github.ebolansk.erechnung.validate.ValidationReport;
@@ -152,10 +153,10 @@ public final class ProcessingService {
         try {
             if (cfg.outputFormat() == OutputFormat.ZUGFERD) {
                 output = zugferd.generate(d, p.pdf());
-                outputName = "ausgabe-zugferd.pdf";
+                outputName = FileNames.beside(p.fileName(), "_zugferd.pdf");
             } else {
                 output = xrechnung.generate(d);
-                outputName = "ausgabe-xrechnung.xml";
+                outputName = FileNames.beside(p.fileName(), "_xrechnung.xml");
             }
         } catch (PdfaNotPossibleException e) {
             problems.add(e.getMessage());

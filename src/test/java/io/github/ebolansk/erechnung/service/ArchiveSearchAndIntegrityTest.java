@@ -96,7 +96,7 @@ class ArchiveSearchAndIntegrityTest {
         assertThat(second.belegStatus()).isEqualTo("E_RECHNUNG_IST_ORIGINAL");
         assertThat(third.belegStatus()).isEqualTo("PDF_IST_ORIGINAL");
         assertThat(second.retainUntil()).isEqualTo(LocalDate.of(2035, 12, 31));
-        assertThat(second.outputFile()).isEqualTo("ausgabe-xrechnung.xml");
+        assertThat(second.outputFile()).endsWith("_xrechnung.xml");
         assertThat(second.output()).exists();
     }
 
@@ -150,14 +150,14 @@ class ArchiveSearchAndIntegrityTest {
         var r = IntegrityCheck.run(root, audit);
         assertThat(r.ok()).isFalse();
         assertThat(r.findings()).anyMatch(f -> f.error() && f.dir().equals(second.dir()) && f.message().contains("verändert")
-            && f.message().contains("ausgabe-xrechnung.xml"));
+            && f.message().contains(second.outputFile()));
     }
 
     @Test
     void missingFileIsReported() throws Exception {
         Files.delete(first.originalPdf());
         var r = IntegrityCheck.run(root, audit);
-        assertThat(r.findings()).anyMatch(f -> f.error() && f.message().contains("fehlt") && f.message().contains("vorlage-original.pdf"));
+        assertThat(r.findings()).anyMatch(f -> f.error() && f.message().contains("fehlt") && f.message().contains(first.originalFile()));
     }
 
     @Test
@@ -166,7 +166,7 @@ class ArchiveSearchAndIntegrityTest {
         Files.write(second.output(), forged);
         Path dataJson = second.dir().resolve("daten.json");
         ObjectNode n = (ObjectNode) Json.mapper().readTree(dataJson.toFile());
-        ((ObjectNode) n.at("/files/ausgabe-xrechnung.xml")).put("sha256", io.github.ebolansk.erechnung.util.Hashes.sha256Hex(forged));
+        ((ObjectNode) n.at("/files/" + second.outputFile())).put("sha256", io.github.ebolansk.erechnung.util.Hashes.sha256Hex(forged));
         Files.write(dataJson, Json.mapper().writeValueAsBytes(n));
         var r = IntegrityCheck.run(root, audit);
         assertThat(r.ok()).isFalse();

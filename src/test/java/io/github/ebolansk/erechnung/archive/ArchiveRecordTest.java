@@ -27,6 +27,14 @@ class ArchiveRecordTest {
     }
 
     @Test
+    void eInvoiceIsTheFileNamedLikeTheOriginalPlusSuffix(@TempDir Path dir) throws Exception {
+        var r = record(dir.resolve("a"), "{\"März_zugferd.pdf\":{\"sha256\":\"x\"},\"März_zugferd_zugferd.pdf\":{\"sha256\":\"y\"}}");
+        assertThat(r.originalFile()).isEqualTo("März_zugferd.pdf");
+        assertThat(r.outputFile()).isEqualTo("März_zugferd_zugferd.pdf");
+        assertThat(record(dir.resolve("b"), "{\"fremd_xrechnung.xml\":{\"sha256\":\"y\"}}").outputFile()).isEmpty();
+    }
+
+    @Test
     void onlyPlainFileNamesAreResolvedAgainstTheArchiveFolder() {
         assertThat(ArchiveRecord.plainFileName("vorlage-original.pdf")).isTrue();
         assertThat(ArchiveRecord.plainFileName("pruefprotokoll.html")).isTrue();

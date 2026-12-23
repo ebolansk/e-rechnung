@@ -82,8 +82,8 @@ class ProcessingServiceTest {
         assertThat(out.problems()).isEmpty();
         assertThat(out.archived()).isTrue();
         Path dir = out.directory();
-        assertThat(dir.resolve("ausgabe-xrechnung.xml")).exists();
-        assertThat(dir.resolve("vorlage-original.pdf")).exists();
+        assertThat(dir.resolve("rechnung_xrechnung.xml")).exists();
+        assertThat(dir.resolve("rechnung.pdf")).exists();
         assertThat(dir.resolve("pruefprotokoll.html")).exists();
         assertThat(dir.resolve("daten.json")).exists();
         assertThat(audit.verify().valid()).isTrue();
@@ -97,7 +97,7 @@ class ProcessingServiceTest {
         var out = service.generateAndArchive(p, mandant, TestData.invoice(), "tester");
         assertThat(out.problems()).isEmpty();
         assertThat(out.archived()).isTrue();
-        assertThat(out.directory().resolve("ausgabe-zugferd.pdf")).exists();
+        assertThat(out.directory().resolve("rechnung_zugferd.pdf")).exists();
     }
 
     @Test
@@ -105,13 +105,13 @@ class ProcessingServiceTest {
         setFormat(OutputFormat.XRECHNUNG);
         var first = service.generateAndArchive(service.prepare(pdf("A")), mandant, TestData.invoice(), "tester");
         assertThat(first.archived()).isTrue();
-        byte[] before = Files.readAllBytes(first.directory().resolve("ausgabe-xrechnung.xml"));
+        byte[] before = Files.readAllBytes(first.directory().resolve("rechnung_xrechnung.xml"));
         Path again = home.resolve("eingang/zweite.pdf");
         Files.write(again, TestData.embeddedFontPdf("ganz anderer Inhalt"));
         var second = service.generateAndArchive(service.prepare(again), mandant, TestData.invoice(), "tester");
         assertThat(second.archived()).isFalse();
         assertThat(second.problems()).anyMatch(m -> m.contains("RE-2027-0001") && m.contains("bereits"));
-        assertThat(Files.readAllBytes(first.directory().resolve("ausgabe-xrechnung.xml"))).isEqualTo(before);
+        assertThat(Files.readAllBytes(first.directory().resolve("rechnung_xrechnung.xml"))).isEqualTo(before);
     }
 
     @Test

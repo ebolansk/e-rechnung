@@ -54,8 +54,8 @@ Pro Rechnung ein Ordner:
 
 ```
 Archiv/Muster GmbH/2027/01/RE-2027-0001/
-  vorlage-original.pdf     die abgelegte PDF-Vorlage, unverändert (geht nicht an den Kunden)
-  ausgabe-xrechnung.xml    oder ausgabe-zugferd.pdf
+  Rechnung März.pdf                 die abgelegte PDF-Vorlage mit ihrem Namen, unverändert (geht nicht an den Kunden)
+  Rechnung März_xrechnung.xml       oder Rechnung März_zugferd.pdf
   pruefprotokoll.html      Ergebnis der Format-Prüfung
   daten.json               bestätigte Felder, Hashes (SHA-256), Beleg-Status, Aufbewahrung bis
 ```

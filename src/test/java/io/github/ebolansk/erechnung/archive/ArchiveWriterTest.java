@@ -28,7 +28,7 @@ class ArchiveWriterTest {
         var inv = TestData.invoice();
         return new ArchiveInput("m1", "Muster GmbH", inv, OutputFormat.XRECHNUNG,
             "PDF-ORIGINAL".getBytes(StandardCharsets.UTF_8), "rechnung.pdf",
-            "<xml/>".getBytes(StandardCharsets.UTF_8), "ausgabe-xrechnung.xml", "<html/>",
+            "<xml/>".getBytes(StandardCharsets.UTF_8), "rechnung_xrechnung.xml", "<html/>",
             ValidationReportParser.parse(ValidationReportParserTest.XML_VALID),
             BelegStatus.assess(inv.issueDate(), inv.deliveryDate(), null, LocalDate.of(2027, 1, 1)),
             "tester", Instant.parse("2027-01-15T10:00:00Z"));
@@ -38,15 +38,15 @@ class ArchiveWriterTest {
     void writesAllFilesWithMatchingHashes(@TempDir Path root) throws Exception {
         Path target = root.resolve("Muster GmbH/2027/01/RE-2027-0001");
         var result = new ArchiveWriter().write(target, input());
-        for (String n : List.of("vorlage-original.pdf", "ausgabe-xrechnung.xml", "pruefprotokoll.html", "daten.json")) {
+        for (String n : List.of("rechnung.pdf", "rechnung_xrechnung.xml", "pruefprotokoll.html", "daten.json")) {
             assertThat(target.resolve(n)).exists();
         }
         JsonNode data = Json.mapper().readTree(target.resolve("daten.json").toFile());
-        assertThat(data.at("/files/vorlage-original.pdf/sha256").asText())
-            .isEqualTo(Hashes.sha256Hex(target.resolve("vorlage-original.pdf")))
-            .isEqualTo(result.sha256ByFile().get("vorlage-original.pdf"));
-        assertThat(data.at("/files/ausgabe-xrechnung.xml/sha256").asText())
-            .isEqualTo(Hashes.sha256Hex(target.resolve("ausgabe-xrechnung.xml")));
+        assertThat(data.at("/files/rechnung.pdf/sha256").asText())
+            .isEqualTo(Hashes.sha256Hex(target.resolve("rechnung.pdf")))
+            .isEqualTo(result.sha256ByFile().get("rechnung.pdf"));
+        assertThat(data.at("/files/rechnung_xrechnung.xml/sha256").asText())
+            .isEqualTo(Hashes.sha256Hex(target.resolve("rechnung_xrechnung.xml")));
         assertThat(data.get("retainUntil").asText()).isEqualTo("2035-12-31");
         assertThat(data.at("/invoice/number").asText()).isEqualTo("RE-2027-0001");
         assertThat(data.at("/mandant/id").asText()).isEqualTo("m1");
@@ -77,9 +77,9 @@ class ArchiveWriterTest {
     void neverOverwritesAnExistingArchiveEntry(@TempDir Path root) throws Exception {
         Path target = root.resolve("a/b");
         new ArchiveWriter().write(target, input());
-        byte[] before = Files.readAllBytes(target.resolve("vorlage-original.pdf"));
+        byte[] before = Files.readAllBytes(target.resolve("rechnung.pdf"));
         assertThatThrownBy(() -> new ArchiveWriter().write(target, input())).isInstanceOf(FileAlreadyExistsException.class);
-        assertThat(Files.readAllBytes(target.resolve("vorlage-original.pdf"))).isEqualTo(before);
+        assertThat(Files.readAllBytes(target.resolve("rechnung.pdf"))).isEqualTo(before);
     }
 
     @Test
