@@ -8,11 +8,11 @@ Alle nennenswerten Änderungen am E-Rechnung-Tool. Format nach [Keep a Changelog
 
 ### Geändert
 - Im Archiv behält die Originalrechnung ihren Dateinamen; die E-Rechnung liegt mit demselben Namen und dem Suffix `_xrechnung.xml` bzw. `_zugferd.pdf` daneben. Vorhandene Einträge bleiben unverändert.
+- Bibliotheken aktualisiert, unter anderem der Validator (Mustang 2.27.0) und Jackson 2.23.1.
 
 ### Hinzugefügt
 - Kundenstamm je Mandant: Kunden beim Prüfen speichern, per Kundennummer, USt-IdNr. oder Name und PLZ wiedererkennen, leere Käuferfelder füllen und Abweichungen anzeigen. Pflege unter „Mandanten → Kunden…“, Speicherung lokal in `daten/kunden.json`.
 - Eine eingetragene Kundennummer steht als Käuferkennung (BT-46) in der E-Rechnung.
-- Bibliotheken aktualisiert, unter anderem der Validator (Mustang 2.27.0) und Jackson 2.23.1.
 
 ## [0.1.0] - 2026-10-10
 
